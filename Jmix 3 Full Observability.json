@@ -1068,7 +1068,7 @@
           },
           "expr": "sum by (view_id) ((sum by (view_id, lifecycle_name) (rate(jmix_ui_views_seconds_sum{application=~\"$app\", instance=~\"$instance\", lifecycle_name=~\"create|load|inject|init|beforeShow|ready\", view_id=~\"$view\"}[$__rate_interval])) / sum by (view_id, lifecycle_name) (rate(jmix_ui_views_seconds_count{application=~\"$app\", instance=~\"$instance\", lifecycle_name=~\"create|load|inject|init|beforeShow|ready\", view_id=~\"$view\"}[$__rate_interval]))) >= 0)",
           "legendFormat": "{{view_id}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -1102,7 +1102,7 @@
           "sort": "desc"
         }
       },
-      "description": "Sum of the average times of the opening stages, each averaged over its own number of calls. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Sum of the average times of the opening stages, each averaged over its own number of calls. The panel shows no exemplars: an exemplar is the duration of a single stage, not of the whole opening. Exemplars of the stages are on the View stage average time panel."
     },
     {
       "id": 14,
@@ -1186,7 +1186,7 @@
           },
           "expr": "max by (view_id) (jmix_ui_views_seconds_max{application=~\"$app\", instance=~\"$instance\", lifecycle_name=~\"create|load|inject|init|beforeShow|ready\", view_id=~\"$view\"})",
           "legendFormat": "{{view_id}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -1220,7 +1220,7 @@
           "sort": "desc"
         }
       },
-      "description": "Longest opening stage of each view. Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Longest opening stage of each view. Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The timer max carries no exemplars."
     },
     {
       "id": 16,
@@ -1245,7 +1245,7 @@
           },
           "expr": "max by (lifecycle_name) (jmix_ui_views_seconds_max{application=~\"$app\", instance=~\"$instance\", lifecycle_name=~\"create|load|inject|init|beforeShow|ready\", view_id=~\"$view\"})",
           "legendFormat": "{{lifecycle_name}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -1279,7 +1279,7 @@
           "sort": "desc"
         }
       },
-      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The timer max carries no exemplars."
     },
     {
       "id": 17,
@@ -1356,7 +1356,7 @@
           },
           "expr": "sum by (view_id) ((sum by (view_id, lifecycle_name) (rate(jmix_ui_views_seconds_sum{application=~\"$app\", instance=~\"$instance\", lifecycle_name=~\"beforeClose|afterClose\", view_id=~\"$view\"}[$__rate_interval])) / sum by (view_id, lifecycle_name) (rate(jmix_ui_views_seconds_count{application=~\"$app\", instance=~\"$instance\", lifecycle_name=~\"beforeClose|afterClose\", view_id=~\"$view\"}[$__rate_interval]))) >= 0)",
           "legendFormat": "{{view_id}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -1390,7 +1390,7 @@
           "sort": "desc"
         }
       },
-      "description": "Sum of the average times of the beforeClose and afterClose stages. Long closing usually means work in BeforeCloseEvent handlers, for example a check of unsaved changes. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Sum of the average times of the beforeClose and afterClose stages. Long closing usually means work in BeforeCloseEvent handlers, for example a check of unsaved changes. The panel shows no exemplars: an exemplar is the duration of a single stage, not of the whole closing."
     },
     {
       "id": 19,
@@ -1415,7 +1415,7 @@
           },
           "expr": "max by (view_id) (jmix_ui_views_seconds_max{application=~\"$app\", instance=~\"$instance\", lifecycle_name=~\"beforeClose|afterClose\", view_id=~\"$view\"})",
           "legendFormat": "{{view_id}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -1449,7 +1449,7 @@
           "sort": "desc"
         }
       },
-      "description": "Longest closing stage of each view. Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Longest closing stage of each view. Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The timer max carries no exemplars."
     },
     {
       "id": 20,
@@ -1546,7 +1546,7 @@
           },
           "expr": "max by (view_id, loader_id) (jmix_ui_data_seconds_max{application=~\"$app\", instance=~\"$instance\", lifecycle_name=\"load\", view_id=~\"$view\", loader_id=~\"$loader\"})",
           "legendFormat": "{{view_id}} / {{loader_id}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -1580,7 +1580,7 @@
           "sort": "desc"
         }
       },
-      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The timer max carries no exemplars."
     },
     {
       "id": 23,
@@ -1772,7 +1772,7 @@
           },
           "expr": "max by (view_id, loader_id, lifecycle_name) (jmix_ui_data_seconds_max{application=~\"$app\", instance=~\"$instance\", view_id=~\"$view\", loader_id=~\"$loader\"})",
           "legendFormat": "{{view_id}} / {{loader_id}} {{lifecycle_name}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -1806,7 +1806,7 @@
           "sort": "desc"
         }
       },
-      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The timer max carries no exemplars."
     },
     {
       "id": 27,
@@ -1903,7 +1903,7 @@
           },
           "expr": "label_replace(max by (fragment_class, lifecycle_name) (jmix_ui_fragments_seconds_max{application=~\"$app\", instance=~\"$instance\", view_id=~\"$view|N/A\"}), \"fragment\", \"$1\", \"fragment_class\", \".*\\\\.([^.]+)\")",
           "legendFormat": "{{fragment}} {{lifecycle_name}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -1937,7 +1937,7 @@
           "sort": "desc"
         }
       },
-      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The ready stage has no view ID (N/A), so the View filter does not narrow it down. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The ready stage has no view ID (N/A), so the View filter does not narrow it down. The timer max carries no exemplars."
     },
     {
       "id": 30,
@@ -2091,7 +2091,7 @@
           },
           "expr": "max by (view_id, action_id) (jmix_ui_actions_seconds_max{application=~\"$app\", instance=~\"$instance\", view_id=~\"$view|N/A\"})",
           "legendFormat": "{{view_id}} / {{action_id}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -2125,7 +2125,7 @@
           "sort": "desc"
         }
       },
-      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The timer max carries no exemplars."
     },
     {
       "id": 34,
@@ -2280,7 +2280,7 @@
           },
           "expr": "max by (entity_name) (jmix_data_load_seconds_max{application=~\"$app\", instance=~\"$instance\", entity_name!=\"\", entity_name=~\"$entity\"})",
           "legendFormat": "{{entity_name}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -2314,7 +2314,7 @@
           "sort": "desc"
         }
       },
-      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The timer max carries no exemplars."
     },
     {
       "id": 38,
@@ -2455,7 +2455,7 @@
           },
           "expr": "max by (dataStore) (jmix_data_save_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
           "legendFormat": "{{dataStore}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -2489,7 +2489,7 @@
           "sort": "desc"
         }
       },
-      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Timer max: the longest single operation in the last minutes. Shows rare slow operations that the average hides. The timer max carries no exemplars."
     },
     {
       "id": 41,
@@ -3032,7 +3032,7 @@
           },
           "expr": "max(jmix_ui_views_active_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
           "legendFormat": "views",
-          "exemplar": true
+          "exemplar": false
         },
         {
           "refId": "B",
@@ -3042,7 +3042,7 @@
           },
           "expr": "max(jmix_ui_fragments_active_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
           "legendFormat": "fragments",
-          "exemplar": true
+          "exemplar": false
         },
         {
           "refId": "C",
@@ -3052,7 +3052,7 @@
           },
           "expr": "max(jmix_ui_data_active_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
           "legendFormat": "data loaders",
-          "exemplar": true
+          "exemplar": false
         },
         {
           "refId": "D",
@@ -3062,7 +3062,7 @@
           },
           "expr": "max(jmix_ui_actions_active_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
           "legendFormat": "actions",
-          "exemplar": true
+          "exemplar": false
         },
         {
           "refId": "E",
@@ -3072,7 +3072,7 @@
           },
           "expr": "max(jmix_data_load_active_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
           "legendFormat": "DataManager loads",
-          "exemplar": true
+          "exemplar": false
         },
         {
           "refId": "F",
@@ -3082,7 +3082,7 @@
           },
           "expr": "max(jmix_data_save_active_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
           "legendFormat": "DataManager saves",
-          "exemplar": true
+          "exemplar": false
         },
         {
           "refId": "G",
@@ -3092,7 +3092,7 @@
           },
           "expr": "max(http_server_requests_active_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
           "legendFormat": "HTTP requests",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -3123,7 +3123,7 @@
           "sort": "desc"
         }
       },
-      "description": "Duration of the longest operation that is still running. A growing line means that the operation hangs. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Duration of the longest operation that is still running. A growing line means that the operation hangs."
     },
     {
       "id": 51,
@@ -3148,7 +3148,7 @@
           },
           "expr": "max by (entity_name, method) (jmix_data_load_active_seconds_max{application=~\"$app\", instance=~\"$instance\", entity_name!=\"\"}) > 0",
           "legendFormat": "{{entity_name}} {{method}}",
-          "exemplar": true
+          "exemplar": false
         }
       ],
       "fieldConfig": {
@@ -3180,7 +3180,7 @@
           "sort": "desc"
         }
       },
-      "description": "Entities whose loading is running now, by the duration of the longest load. Points are exemplars: the Trace link in the tooltip of a point opens the trace of that operation, Ctrl+click opens it in a new tab"
+      "description": "Entities whose loading is running now, by the duration of the longest load."
     },
     {
       "id": 52,
