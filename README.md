@@ -9,9 +9,9 @@ This repository contains Grafana dashboards for Jmix applications:
 
 <h2>Jmix 3 Full Observability</h2>
 
-The <code>Jmix 3 Full Observability.json</code> dashboard connects the metrics of a Jmix application with its traces, logs and profiles, for example from the Grafana LGTM stack. A point on a duration graph is an exemplar of a single operation, such as opening a view. The tooltip of the point links to the trace of that operation, and the trace leads to the log records and the profile of its spans.
+The <code>Jmix 3 Full Observability.json</code> dashboard connects the metrics of a Jmix application with its traces, logs and profiles, for example from the Grafana LGTM stack. A point on a duration graph is an exemplar of a single operation, such as a view lifecycle stage or a <code>DataManager</code> load. The tooltip of the point links to the trace of that operation, and the trace leads to the log records and the profile of its spans.
 
-<img src="images/jmix_3_full_observability.png" alt="Jmix 3 Full Observability dashboard: exemplar of a view opening linked to its trace"/>
+<img src="images/jmix_3_full_observability.png" alt="Jmix 3 Full Observability dashboard: exemplar of a view lifecycle stage linked to its trace"/>
 
 The dashboard contains the following rows:
 <ul>
@@ -33,11 +33,23 @@ The dashboard reads metrics from a Prometheus that scrapes the <code>/actuator/p
 
 Exemplars require the following:
 <ul>
-    <li>Tracing is enabled in the application. The Prometheus registry of Micrometer then attaches trace and span IDs to the timer series. Histograms are not required.</li>
+    <li>Tracing is enabled in the application. The Prometheus registry of Micrometer then attaches trace and span IDs to the <code>_count</code> series of timers. Histograms are not required.</li>
     <li>Prometheus runs with <code>--enable-feature=exemplar-storage</code>.</li>
+    <li>Prometheus scrapes <code>/actuator/prometheus</code> in a text format. In the protobuf format, exemplars remain only on histogram buckets, and without histograms they are lost. Prometheus requests protobuf first when native histograms are enabled, as in the <code>grafana/otel-lgtm</code> image. Set the text formats first in the scrape job:
+<pre>
+scrape_configs:
+  - job_name: jmix-app
+    metrics_path: /actuator/prometheus
+    scrape_protocols: [OpenMetricsText1.0.0, OpenMetricsText0.0.1, PrometheusText1.0.0, PrometheusText0.0.4]
+    static_configs:
+      - targets: ["host.docker.internal:8080"]
+</pre>
+    </li>
     <li>The Prometheus data source in Grafana links the <code>trace_id</code> label to the Tempo data source (<b>Exemplars</b> in the data source settings).</li>
 </ul>
-Metrics exported over OTLP carry no exemplars and no timer maximum, so the dashboard expects the <code>/actuator/prometheus</code> endpoint for metrics. Traces and logs are still sent over OTLP.
+Exemplars appear on the average and max time panels of single operations and stages. The timer maximum carries no exemplars, so each max time panel takes them from a hidden query over the <code>_count</code> series with the same filters. A point on a max time panel is the duration of a single operation and can lie below the line. The View open and View close panels show no exemplars: their line is the sum or the maximum of the stages, and an exemplar is the duration of a single stage.
+
+In Jmix 3.1 and later, metrics can also be exported over OTLP. In that case exemplars are attached only to histogram buckets, the timer maximum is named <code>&lt;name&gt;_max_seconds</code> instead of <code>&lt;name&gt;_seconds_max</code>, and the series have no <code>instance</code> label. The dashboard does not support these differences, so it expects the <code>/actuator/prometheus</code> endpoint for metrics. Traces and logs are still sent over OTLP.
 
 The links between signals are settings of the Grafana data sources and are not imported with the dashboard:
 <ul>
