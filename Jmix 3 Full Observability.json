@@ -3623,7 +3623,7 @@
             "type": "loki",
             "uid": "${loki}"
           },
-          "expr": "sum by (detected_level) (count_over_time({service_name=~\"${service:regex}\"} | detected_level=~\"${level:regex}\" | jmixUser=~\"(?i).*${user:regex}.*\" |~ \"(?i)${search:regex}\" [1m]))",
+          "expr": "sum by (detected_level) (count_over_time({service_name=~\"${service:regex}\", service_name!=\"\"} | detected_level=~\"${level:regex}\" | jmixUser=~\"(?i).*${user:regex}.*\" |~ \"(?i)${search:regex}\" [1m]))",
           "legendFormat": "{{detected_level}}",
           "queryType": "range",
           "step": "1m"
@@ -3773,7 +3773,7 @@
             "type": "loki",
             "uid": "${loki}"
           },
-          "expr": "{service_name=~\"${service:regex}\"} | detected_level=~\"error|warn\" | jmixUser=~\"(?i).*${user:regex}.*\"",
+          "expr": "{service_name=~\"${service:regex}\", service_name!=\"\"} | detected_level=~\"error|warn\" | jmixUser=~\"(?i).*${user:regex}.*\"",
           "queryType": "range"
         }
       ],
@@ -3823,7 +3823,7 @@
             "type": "loki",
             "uid": "${loki}"
           },
-          "expr": "{service_name=~\"${service:regex}\"} | detected_level=~\"${level:regex}\" | jmixUser=~\"(?i).*${user:regex}.*\" |~ \"(?i)${search:regex}\"",
+          "expr": "{service_name=~\"${service:regex}\", service_name!=\"\"} | detected_level=~\"${level:regex}\" | jmixUser=~\"(?i).*${user:regex}.*\" |~ \"(?i)${search:regex}\"",
           "queryType": "range"
         }
       ],
