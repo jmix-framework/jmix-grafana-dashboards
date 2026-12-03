@@ -11,7 +11,7 @@ This repository contains Grafana dashboards for Jmix applications:
 
 The <code>Jmix 3 Full Observability.json</code> dashboard connects the metrics of a Jmix application with its traces, logs and profiles, for example from the Grafana LGTM stack. A point on a duration graph is an exemplar of a single operation, such as a view lifecycle stage or a <code>DataManager</code> load. The tooltip of the point links to the trace of that operation, and the trace leads to the log records and the profile of its spans.
 
-<img src="images/jmix_3_full_observability.png" alt="Jmix 3 Full Observability dashboard: exemplar of a view opening linked to its trace"/>
+<img src="images/jmix_3_full_observability.png" alt="Jmix 3 Full Observability dashboard: exemplar of a view lifecycle stage linked to its trace"/>
 
 The dashboard contains the following rows:
 <ul>
@@ -47,7 +47,7 @@ scrape_configs:
     </li>
     <li>The Prometheus data source in Grafana links the <code>trace_id</code> label to the Tempo data source (<b>Exemplars</b> in the data source settings).</li>
 </ul>
-Exemplars appear on the average time panels of single operations and stages. The timer maximum carries no exemplars, so the max time panels show none. The View open average time and View close average time panels show none either: their line is the sum of the stages, and an exemplar is the duration of a single stage.
+Exemplars appear on the average and max time panels of single operations and stages. The timer maximum carries no exemplars, so each max time panel takes them from a hidden query over the <code>_count</code> series with the same filters. A point on a max time panel is the duration of a single operation and can lie below the line. The View open and View close panels show no exemplars: their line is the sum or the maximum of the stages, and an exemplar is the duration of a single stage.
 
 In Jmix 3.1 and later, metrics can also be exported over OTLP. In that case exemplars are attached only to histogram buckets, the timer maximum is named <code>&lt;name&gt;_max_seconds</code> instead of <code>&lt;name&gt;_seconds_max</code>, and the series have no <code>instance</code> label. The dashboard does not support these differences, so it expects the <code>/actuator/prometheus</code> endpoint for metrics. Traces and logs are still sent over OTLP.
 
