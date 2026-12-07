@@ -2121,8 +2121,8 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (dataStore) (rate(jmix_data_save_seconds_count{application=~\"$app\", instance=~\"$instance\"}[$__rate_interval]))",
-          "legendFormat": "{{dataStore}}"
+          "expr": "sum by (store_name, dataStore) (rate(jmix_data_save_seconds_count{application=~\"$app\", instance=~\"$instance\"}[$__rate_interval]))",
+          "legendFormat": "{{store_name}}{{dataStore}}"
         }
       ],
       "fieldConfig": {
@@ -2178,8 +2178,8 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (dataStore) (rate(jmix_data_save_seconds_sum{application=~\"$app\", instance=~\"$instance\"}[$__rate_interval])) / sum by (dataStore) (rate(jmix_data_save_seconds_count{application=~\"$app\", instance=~\"$instance\"}[$__rate_interval]))",
-          "legendFormat": "{{dataStore}}"
+          "expr": "sum by (store_name, dataStore) (rate(jmix_data_save_seconds_sum{application=~\"$app\", instance=~\"$instance\"}[$__rate_interval])) / sum by (store_name, dataStore) (rate(jmix_data_save_seconds_count{application=~\"$app\", instance=~\"$instance\"}[$__rate_interval]))",
+          "legendFormat": "{{store_name}}{{dataStore}}"
         }
       ],
       "fieldConfig": {
@@ -2235,8 +2235,8 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max by (dataStore) (jmix_data_save_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
-          "legendFormat": "{{dataStore}}"
+          "expr": "max by (store_name, dataStore) (jmix_data_save_seconds_max{application=~\"$app\", instance=~\"$instance\"})",
+          "legendFormat": "{{store_name}}{{dataStore}}"
         }
       ],
       "fieldConfig": {
